@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: bronze_sales #  Must match the filename of a model -- including case sensitivity.
+    config:
+      materialized: table
+      schema: bronze
+
+  - name: bronze_returns #  Must match the filename of a model -- including case sensitivity.
+    config:
+      materialized: table
+
+  - name: bronze_customer #  Must match the filename of a model -- including case sensitivity.
+    config:
+      materialized: view
+
+  - name: bronze_sales #  Must match the filename of a model -- including case sensitivity.
+    columns:
+      - name: sales_id
+        data_tests:
+          - unique
+          - not_null
+      - name: gross_amount
+        data_tests:
+          - generic_non_negative_test
+
+  - name: bronze_store #  Must match the filename of a model -- including case sensitivity.
+    columns:
+      - name: store_name
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["MegaMart Manhattan", "MegaMart Austin"]
+              config:
+                severity: warn
